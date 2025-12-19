@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#2B0A3D" />
+  <title>Tropicalle Ipanema — Cardápio</title>
+  <style>
+    :root{
+      --bg:#0E0615;
+      --deep:#2B0A3D;
+      --primary:#6B1BB3;
+      --accent:#FFC400;
+      --text:#F6F2FF;
+      --muted:rgba(246,242,255,.75);
+      --card:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.10);
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --radius:22px;
+      --radius2:28px;
+      --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family: ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 5%, rgba(107,27,179,.35), transparent 60%),
+        radial-gradient(900px 600px at 90% 25%, rgba(255,196,0,.22), transparent 65%),
+        radial-gradient(700px 500px at 50% 85%, rgba(107,27,179,.18), transparent 60%),
+        linear-gradient(180deg, rgba(43,10,61,.45), rgba(14,6,21,1));
+      min-height:100vh;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:22px 16px 110px}
+    .header{
+      position:sticky;top:12px;z-index:10;
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px;
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--border);
+      border-radius:var(--radius2);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:0}
+    .logo{
+      width:56px;height:56px;border-radius:18px;overflow:hidden;flex:0 0 auto;
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:0 10px 30px rgba(0,0,0,.35);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,196,0,.65), transparent 55%),
+        linear-gradient(145deg, rgba(107,27,179,.85), rgba(43,10,61,.95));
+      display:flex;align-items:center;justify-content:center;
+      font-weight:950;letter-spacing:.5px;
+    }
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .brandText{min-width:0}
+    .brandText h1{
+      margin:0;font-size:16px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .brandText p{
+      margin:6px 0 0;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+    }
+    .nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .btn{
+      text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+      border-radius:16px;padding:11px 14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      font-weight:750;font-size:13.5px;
+      transition:transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+    .btn.primary{
+      background:linear-gradient(135deg, rgba(255,196,0,.95), rgba(255,196,0,.72));
+      color:#1a0a24;border-color:rgba(255,196,0,.55);
+      font-weight:900;
+    }
+    .hero{
+      margin-top:18px;
+      padding:22px;
+      border-radius:var(--radius2);
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(10px);
+    }
+    .kicker{display:inline-flex;gap:10px;align-items:center;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+    .kicker i{width:10px;height:10px;border-radius:4px;background:var(--accent);display:inline-block}
+    .title{margin:12px 0 10px;font-size:36px;line-height:1.05;font-weight:950;letter-spacing:-.02em}
+    .subtitle{margin:0;color:var(--muted);font-size:15px;line-height:1.35}
+    .pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .pill{
+      border:1px solid var(--border);background:rgba(255,255,255,.04);
+      padding:9px 12px;border-radius:999px;color:rgba(255,255,255,.88);
+      font-size:12.5px;font-weight:800;
+    }
+
+    .section{margin-top:22px}
+    .sectionHeader{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 4px 12px}
+    .sectionHeader h2{margin:0;font-size:20px;font-weight:950;letter-spacing:-.01em}
+    .sectionHeader p{margin:0;color:var(--muted);font-size:13px}
+
+    .grid{display:grid;gap:12px}
+    .cols3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius2);
+      padding:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      backdrop-filter:blur(10px);
+      position:relative;overflow:hidden;
+    }
+    .card::after{
+      content:"";
+      position:absolute;inset:-120px -120px auto auto;
+      width:220px;height:220px;
+      background:radial-gradient(circle at 30% 30%, rgba(255,196,0,.20), transparent 65%);
+      transform:rotate(20deg);
+      pointer-events:none;
+    }
+    .card h3{margin:0 0 6px;font-size:16px;font-weight:950}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.35}
+
+    .priceRow{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .price{
+      font-weight:950;font-size:18px;letter-spacing:-.01em;
+      color:#1a0a24;
+      background:linear-gradient(135deg, rgba(255,196,0,.95), rgba(255,196,0,.72));
+      padding:8px 12px;border-radius:16px;border:1px solid rgba(255,196,0,.55);
+      box-shadow:0 12px 24px rgba(0,0,0,.22);
+      white-space:nowrap;
+    }
+    .badge{
+      font-size:12px;font-weight:900;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      padding:7px 10px;border-radius:999px;color:rgba(255,255,255,.88);
+      white-space:nowrap;
+    }
+
+    .list{display:grid;gap:10px;margin-top:10px}
+    .group{
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.035);
+      border-radius:18px;padding:12px;
+    }
+    .groupHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .groupHead strong{font-size:13px;font-weight:950}
+    .groupHead span{
+      font-size:12px;font-weight:950;
+      padding:6px 10px;border-radius:999px;
+      color:#1a0a24;background:rgba(255,196,0,.92);
+      border:1px solid rgba(255,196,0,.6);
+      white-space:nowrap;
+    }
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      font-size:12.5px;font-weight:750;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.12);
+      color:rgba(255,255,255,.90);
+    }
+
+    .footer{
+      margin-top:18px;
+      padding:18px;
+      border-radius:var(--radius2);
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      box-shadow:var(--shadow);
+      display:grid;gap:10px;
+    }
+    .footerRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+    .footLeft strong{display:block;font-size:14px;color:rgba(255,255,255,.90);margin-bottom:4px}
+    .footLeft p{margin:0;color:var(--muted);font-size:13px}
+
+    .ctaBar{
+      position:fixed;left:50%;transform:translateX(-50%);
+      bottom:14px;width:min(var(--max), calc(100% - 24px));
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:20px;padding:10px;
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(12px);
+      z-index:20;
+    }
+    .mini{display:flex;flex-direction:column;gap:2px;min-width:0;padding-left:8px}
+    .mini strong{font-size:13px;font-weight:950;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .mini span{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    @media (max-width: 900px){
+      .cols3,.cols2{grid-template-columns:1fr}
+      .title{font-size:30px}
+      .header{position:static}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <!-- Se quiser usar a sua logo: troque o conteúdo do div.logo por <img src="URL_DA_LOGO"> -->
+        <div class="logo" title="Tropicalle Ipanema">TI</div>
+        <div class="brandText">
+          <h1>Tropicalle Ipanema</h1>
+          <p>Açaí • Sorvetes • Milk Shake • Potes</p>
+        </div>
+      </div>
+      <nav class="nav">
+        <a class="btn" href="#acai">Açaí</a>
+        <a class="btn" href="#sorvetes">Sorvetes</a>
+        <a class="btn" href="#milkshake">Milk Shake</a>
+        <a class="btn" href="#potes">Potes</a>
+        <a class="btn primary" id="btnWhatsTop" href="#">Pedir no WhatsApp</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="kicker"><i></i> Cardápio Online</div>
+      <h2 class="title">Sorveteria Tropicalle Ipanema</h2>
+      <p class="subtitle">
+        Escolha a seção, monte seu pedido e finalize direto no WhatsApp.
+      </p>
+      <div class="pills">
+        <span class="pill">Atendimento rápido</span>
+        <span class="pill">Preços claros</span>
+        <span class="pill">Sem caldas no açaí</span>
+        <span class="pill">Para levar (potes)</span>
+      </div>
+    </section>
+
+    <!-- AÇAÍ -->
+    <section class="section" id="acai">
+      <div class="sectionHeader">
+        <div>
+          <h2>Açaí no Copo</h2>
+          <p>Monte do seu jeito (sem caldas). Cada item = 1 escolha (fruta OU complemento).</p>
+        </div>
+        <a class="btn primary" id="btnWhatsAcai" href="#">Pedir Açaí</a>
+      </div>
+
+      <div class="grid cols3">
+        <div class="card">
+          <h3>300 mL</h3>
+          <p>Inclui até 2 itens</p>
+          <div class="priceRow">
+            <span class="badge">2 itens</span>
+            <span class="price">R$ 17</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>500 mL</h3>
+          <p>Inclui até 3 itens</p>
+          <div class="priceRow">
+            <span class="badge">3 itens</span>
+            <span class="price">R$ 21</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>700 mL</h3>
+          <p>Inclui até 4 itens</p>
+          <div class="priceRow">
+            <span class="badge">4 itens</span>
+            <span class="price">R$ 25</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid cols2" style="margin-top:12px">
+        <div class="card">
+          <h3>Frutas</h3>
+          <p>Selecione as frutas desejadas. Valores por item.</p>
+          <div class="list">
+            <div class="group">
+              <div class="groupHead"><strong>R$ 2,00</strong><span>R$ 2,00</span></div>
+              <div class="chips">
+                <span class="chip">Banana</span>
+                <span class="chip">Abacaxi</span>
+              </div>
+            </div>
+            <div class="group">
+              <div class="groupHead"><strong>R$ 3,00</strong><span>R$ 3,00</span></div>
+              <div class="chips">
+                <span class="chip">Morango</span>
+                <span class="chip">Uva</span>
+              </div>
+            </div>
+            <div class="group">
+              <div class="groupHead"><strong>R$ 4,00</strong><span>R$ 4,00</span></div>
+              <div class="chips">
+                <span class="chip">Kiwi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Complementos</h3>
+          <p>Escolha seus adicionais. Valores por item.</p>
+          <div class="list">
+            <div class="group">
+              <div class="groupHead"><strong>R$ 2,00</strong><span>R$ 2,00</span></div>
+              <div class="chips">
+                <span class="chip">Granola</span>
+                <span class="chip">Aveia</span>
+                <span class="chip">Amendoim</span>
+                <span class="chip">Paçoca</span>
+              </div>
+            </div>
+            <div class="group">
+              <div class="groupHead"><strong>R$ 3,00</strong><span>R$ 3,00</span></div>
+              <div class="chips">
+                <span class="chip">Leite em pó</span>
+                <span class="chip">Coco ralado</span>
+                <span class="chip">Flocos</span>
+                <span class="chip">Chocoball</span>
+              </div>
+            </div>
+            <div class="group">
+              <div class="groupHead"><strong>R$ 4,00</strong><span>R$ 4,00</span></div>
+              <div class="chips">
+                <span class="chip">Creme de avelã</span>
+                <span class="chip">Ovomaltine</span>
+                <span class="chip">Creme de leite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SORVETES -->
+    <section class="section" id="sorvetes">
+      <div class="sectionHeader">
+        <div>
+          <h2>Sorvetes</h2>
+          <p>Escolha o formato. Valores podem variar por linha (tradicional/especial/premium).</p>
+        </div>
+        <a class="btn primary" id="btnWhatsSorvete" href="#">Pedir Sorvete</a>
+      </div>
+      <div class="grid cols3">
+        <div class="card">
+          <h3>Casquinha / Copo</h3>
+          <p>Opções tradicionais e especiais.</p>
+          <div class="priceRow">
+            <span class="badge">a partir de</span>
+            <span class="price">R$ —</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Potes para levar</h3>
+          <p>1L • 2L • 5L (consulte valores).</p>
+          <div class="priceRow">
+            <span class="badge">para casa</span>
+            <span class="price">R$ —</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Sabores</h3>
+          <p>Disponibilidade varia por dia.</p>
+          <div class="priceRow">
+            <span class="badge">na loja</span>
+            <span class="price">Consultar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MILK SHAKE -->
+    <section class="section" id="milkshake">
+      <div class="sectionHeader">
+        <div>
+          <h2>Milk Shake</h2>
+          <p>Cremoso, gelado e no ponto. Escolha o tamanho e o sabor.</p>
+        </div>
+        <a class="btn primary" id="btnWhatsMilk" href="#">Pedir Milk Shake</a>
+      </div>
+      <div class="grid cols3">
+        <div class="card"><h3>300 mL</h3><p>Tamanho individual</p><div class="priceRow"><span class="badge">300 mL</span><span class="price">R$ —</span></div></div>
+        <div class="card"><h3>500 mL</h3><p>Mais cremosidade</p><div class="priceRow"><span class="badge">500 mL</span><span class="price">R$ —</span></div></div>
+        <div class="card"><h3>700 mL</h3><p>Para quem não brinca</p><div class="priceRow"><span class="badge">700 mL</span><span class="price">R$ —</span></div></div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Sabores mais pedidos</h3>
+        <p>Lista enxuta para decisão rápida (outros sob consulta).</p>
+        <div class="chips" style="margin-top:10px">
+          <span class="chip">Chocolate</span>
+          <span class="chip">Morango</span>
+          <span class="chip">Ovomaltine</span>
+          <span class="chip">Paçoca</span>
+          <span class="chip">Ninho</span>
+          <span class="chip">Oreo</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- POTES -->
+    <section class="section" id="potes">
+      <div class="sectionHeader">
+        <div>
+          <h2>Potes (para levar)</h2>
+          <p>Ideal para casa, festas e reposição. Se existir linha Premium, separe por faixa de preço.</p>
+        </div>
+        <a class="btn primary" id="btnWhatsPotes" href="#">Pedir Potes</a>
+      </div>
+      <div class="grid cols3">
+        <div class="card"><h3>1 Litro</h3><p>Para levar</p><div class="priceRow"><span class="badge">1L</span><span class="price">R$ —</span></div></div>
+        <div class="card"><h3>2 Litros</h3><p>Para família</p><div class="priceRow"><span class="badge">2L</span><span class="price">R$ —</span></div></div>
+        <div class="card"><h3>5 Litros</h3><p>Reposição / eventos</p><div class="priceRow"><span class="badge">5L</span><span class="price">R$ —</span></div></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerRow">
+        <div class="footLeft">
+          <strong>Peça no WhatsApp: (18) 99826-6994</strong>
+          <p>Rua Babi Barioni, 416 — Ipanema, Araçatuba</p>
+          <p>Atendimento: 11h às 13h</p>
+        </div>
+        <a class="btn primary" id="btnWhatsFooter" href="#">Fazer pedido</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="ctaBar">
+    <div class="mini">
+      <strong>Tropicalle Ipanema</strong>
+      <span>Pedir no WhatsApp • (18) 99826-6994</span>
+    </div>
+    <a class="btn primary" id="btnWhatsFixed" href="#">Pedir agora</a>
+  </div>
+
+  <script>
+    // CONFIG WhatsApp
+    const waNumber = "5518998266994";
+    const waText = encodeURIComponent("Olá! Quero fazer um pedido na Tropicalle Ipanema.");
+    const waLink = "https://wa.me/" + waNumber + "?text=" + waText;
+
+    // Aplique o link em todos os botões
+    const ids = [
+      "btnWhatsTop","btnWhatsAcai","btnWhatsSorvete","btnWhatsMilk","btnWhatsPotes","btnWhatsFooter","btnWhatsFixed"
+    ];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.href = waLink; el.target = "_blank"; el.rel = "noopener"; }
+    });
+
+    // Smooth scroll âncoras (suave)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",(e)=>{
+        const href = a.getAttribute("href");
+        if (!href || href.length < 2) return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({behavior:"smooth", block:"start"});
+      });
+    });
+  </script>
+</body>
+</html>
